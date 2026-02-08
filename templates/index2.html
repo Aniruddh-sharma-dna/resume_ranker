@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Resume Ranker</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f7fa;
+    }
+
+    header {
+      background-color: #0078D7;
+      color: white;
+      padding: 20px 40px;
+      text-align: center;
+      font-size: 28px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 500;
+    }
+
+    input[type="file"] {
+      margin-top: 8px;
+      width: 100%;
+      padding: 10px;
+      border: 2px dashed #ccc;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: #f9f9f9;
+    }
+
+    button {
+      margin-top: 30px;
+      width: 100%;
+      background-color: #0078D7;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    .result {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .result h3 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .result p {
+      font-size: 18px;
+    }
+
+    .score-high {
+      color: green;
+    }
+
+    .score-medium {
+      color: orange;
+    }
+
+    .score-low {
+      color: red;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    AI Resume Ranker
+  </header>
+
+  <div class="container">
+    <h2>Upload Resume and Job Description</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+      <label for="resume">Resume (PDF):</label>
+      <input type="file" name="resume" accept=".pdf" required>
+
+      <label for="jd">Job Description (PDF):</label>
+      <input type="file" name="jd" accept=".pdf" required>
+
+      <button type="submit">Rank Resume</button>
+    </form>
+
+    {% if score is not none %}
+      <div class="result">
+        <h3>Match Score: {{ score }}%</h3>
+
+        {% if score >= 70 %}
+          <p class="score-high">Excellent Match 🎯 — Ready to Apply!</p>
+        {% elif score >= 40 %}
+          <p class="score-medium">Average Match — Improve Resume Based on JD</p>
+        {% else %}
+          <p class="score-low">Low Match — Resume Needs Major Improvement</p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <footer>
+    Made with ❤️ by a Student | AI Resume Ranker Project
+  </footer>
+
+</body>
+</html>
